@@ -20,7 +20,7 @@ It recreates the "winding machine" from that video, with my own small math expre
 
 ## Building
 
-You need a C++17 compiler, CMake ≥ 3.28 and git. [SFML 3](https://www.sfml-dev.org/) is downloaded and built automatically with CMake's `FetchContent`, so you don't need to install it yourself.
+The build system is [nobcpp](https://github.com/FelixKimmerle/nobcpp), a single header in this repository. You need a C++20 compiler (the program itself is C++17), CMake and git. [SFML 3](https://www.sfml-dev.org/) is downloaded and built automatically, so you don't need to install it yourself.
 
 On Linux, SFML needs a few system development packages. SFML's Linux backend is X11-only, so these are X11 *client* libraries (not an X server). On Wayland the app runs through XWayland, which GNOME, KDE and most other compositors provide out of the box.
 
@@ -37,21 +37,18 @@ sudo pacman -S libxrandr libxcursor libxi systemd-libs mesa
 Then build:
 
 ```bash
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+c++ -std=c++20 -o nobcpp nobcpp.cpp   # once, it rebuilds itself afterwards
+./nobcpp release
 ```
 
-```bash
-cmake --build build
-```
-
-The first configure takes a while because it clones and builds SFML.
+The first build takes a while because it clones and builds SFML.
 
 ## Usage
 
 Pass the function as an argument:
 
 ```bash
-./build/GraphicalFourierAnalysis "sin(pi x) + 0.5cos(3pi x)"
+./build/release/GraphicalFourierAnalysis "sin(pi x) + 0.5cos(3pi x)"
 ```
 
 If you start it without arguments, it asks for the function on the command line.
@@ -80,15 +77,15 @@ If you start it without arguments, it asks for the function on the command line.
 Some inputs to try:
 
 ```bash
-./build/GraphicalFourierAnalysis "sin(2pi x)"
+./build/release/GraphicalFourierAnalysis "sin(2pi x)"
 ```
 
 ```bash
-./build/GraphicalFourierAnalysis "cos(2pi x) + cos(2pi 1.5x)"
+./build/release/GraphicalFourierAnalysis "cos(2pi x) + cos(2pi 1.5x)"
 ```
 
 ```bash
-./build/GraphicalFourierAnalysis "|sin(pi x)|"
+./build/release/GraphicalFourierAnalysis "|sin(pi x)|"
 ```
 
 A frequency of `k` cycles per unit of `x` (for example `sin(2pi k x)`) gives a peak at `k` windings per unit in the window title.
